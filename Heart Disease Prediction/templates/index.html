@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction</title>
+    <link rel="stylesheet" href="../static/index.css">
+</head>
+<body>
+
+    <!-- Background -->
+    <div class="background">
+        <img src="../static/img.jpg" alt="background">
+    </div>
+
+
+    <div class="main-container">
+
+        <div class="container">
+
+            <!-- Heading -->
+            <header class="heading">Heart Disease Prediction</header>
+
+            <!-- Form -->
+            <form action="/predict" class="form" method="post">
+
+                <!-- Main Strip -->
+                <div class="main-strip">
+
+
+
+
+
+                    <!-- Strip 1 -->
+                    <div class="strip1 strip">
+
+                        <!-- Age -->
+                        <div class="age inputfield">
+                            
+                            <input type="number" id="age" name="age" required placeholder="Enter age">
+                        </div>
+            
+                        <!-- Gender -->
+                        <div class="gender-container">
+
+                            <fieldset class="gender">
+    
+                                <legend for="sex">Gender:</legend>
+                                <label><input type="radio" name="sex" value="0" required> Female</label>
+                                <label><input type="radio" name="sex" value="1" required> Male</label>
+                                <label><input type="radio" name="sex" value="2" required> Other</label>
+                            </fieldset>
+                        </div>
+            
+                        <!-- Chest Pain Type -->
+                        <div class="cp inputfield">
+
+                            <input type="number" id="cp" name="cp" required placeholder="Chest Pain Type">
+                        </div>
+            
+                        <!-- Resting Blood Pressure -->
+                        <div class="trestbps inputfield">
+
+                            <input type="number" id="trestbps" name="trestbps" required placeholder="Resting Blood Pressure (mm Hg)">
+                        </div>
+                        
+            
+                        <!-- Cholesterol Level -->
+                        <div class="chol inputfield">
+
+                            <input type="number" id="chol" name="chol" required placeholder="Cholesterol Level (mg/dL)">
+                        </div>
+            
+                        <!-- Fasting Blood Sugar -->
+                        <div class="fbs-container">
+
+                            <label for="fbs" class="fbs-lable">Fasting Blood Sugar &gt; 120 mg/dl:</label>
+                            <select id="fbs" class="fbs-select" name="fbs" required>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select><br>
+                        </div>
+            
+                        <!-- Resting Electrocardiographic Results -->
+                        <div class="restecg inputfield">
+                            
+                            <input type="number" id="restecg" name="restecg" required placeholder="Resting Electrocardiographic Results">
+                        </div>
+
+                    </div>
+
+
+
+
+
+                    <!-- Strip 2 -->
+                    <div class="strip2 strip">
+
+                        <!-- Maximum Heart Rate Achieved -->
+                        <div class="inputfield">
+
+                            <input type="number" id="thalach" name="thalach" required placeholder="Maximum Heart Rate Achieved (bpm)">
+                        </div>
+                
+                        <!-- Exercise Induced Angina -->
+                        <div class="exang-container">
+                            
+                            <label for="exang" class="exang-lable">Exercise Induced Angina:</label>
+                            <select id="exang" class="exang-select" name="exang" required>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+            
+                        <!-- ST Depression Induced by Exercise Relative to Rest -->
+                        <div class="inputfield">
+
+                            <input type="number" id="oldpeak" name="oldpeak" step="0.01" required placeholder="ST Depression Induced by Exercise Relative to Rest">
+                        </div>
+                        
+            
+                        <!-- Slope of the Peak Exercise ST Segment -->
+                        <div class="inputfield">
+
+                            <input type="number" id="slope" name="slope" required placeholder="Slope of the Peak Exercise ST Segment">
+                        </div>
+            
+                        <!-- Number of Major Vessels Colored by Fluoroscopy -->
+                        <div class="inputfield">
+
+                            <input type="number" id="ca" name="ca" required placeholder="Number of Major Vessels Colored by Fluoroscopy">
+                        </div>
+            
+                        <!-- Thalassemia -->
+                        <div class="inputfield">
+
+                            <input type="number" id="thal" name="thal" required placeholder="Thalassemia">
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="submit-container">
+
+                    <input type="submit" class="submit" value="Predict">
+                </div>
+            </form>
+    
+            {% if result %}
+            <div class="result-message">
+                <p>{{ result }}</p>
+                <a href="/" class="return-link">Return to Home</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('#prediction-form');
+            form.onsubmit = function(event) {
+                event.preventDefault();
+                const formData = new FormData(form);
+                fetch('/predict', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.text())
+                .then(data => {
+                    document.querySelector('.result-message').innerHTML = data;
+                });
+            };
+        });
+    </script>
+</body>
+</html>

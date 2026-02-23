@@ -1,0 +1,33 @@
+body {
+    background-image: url('img2.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex; /* Use flexbox layout */
+    justify-content: center; /* Center content horizontally */
+    align-items: center; /* Center content vertically */
+}
+
+.container {
+    text-align: center; /* Center text within the container */
+}
+
+.result-message {
+    background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent white background */
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.result-message p {
+    margin-bottom: 13px; /* Add some space between paragraphs */
+}
+
+
+.result-message .return-link {
+    display: block;
+    margin-top: 20px; /* Add space above the return link */
+    text-decoration: none;
+    color: blue;
+}
